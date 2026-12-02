@@ -1,0 +1,12 @@
+{
+  "item_group.powerfulbees.powerfulbees": "Bee Generator",
+  "gui.powerfulbees.powerbeemenu.label_test": "test",
+  "gui.powerfulbees.powerbeemenu.label_empty": "",
+  "item.powerfulbees.beepower": "Bee Generator",
+  "item.beegenerator.beepower": "Bee Generator",
+  "block.beegenerator.beepower": "Bee Generator",
+  "beegenerator.configuration.power_per_bee": "power_per_bee",
+  "item.beegenerator.pollen_processor": "Pollen Processor",
+  "item_group.beegenerator.beegenerator": "BeeGenerator",
+  "item.beegenerator.nectar_capacitor": "Nectar Capacitor"
+}
