@@ -2,7 +2,7 @@
 
 Generates Forge Energy from bees: leash bees to a fence on top of the Bee Generator and they buzz around it, making power.
 
-This repository is the **Minecraft 1.20.1 / Forge** version. The NeoForge 1.21.1 version lives in its own repository (`bee-generator-neoforge-1.21.1`).
+This is the **Minecraft 1.20.1 / Forge** version, on the `1.20.1` branch. The NeoForge 1.21.1 version is on the [`1.21.1` branch](../../tree/1.21.1).
 
 ## Features
 
