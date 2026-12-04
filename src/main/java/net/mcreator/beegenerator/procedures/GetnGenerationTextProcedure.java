@@ -16,6 +16,11 @@ public class GetnGenerationTextProcedure {
         }
         
         // Return the formatted text to your GUI
+        if (be != null && be.getPersistentData().contains("genDisplayExact")) {
+            double exact = be.getPersistentData().getDouble("genDisplayExact");
+            String shown = exact == Math.floor(exact) ? String.valueOf((long) exact) : String.format(java.util.Locale.ROOT, "%.1f", exact);
+            return "Generating: " + shown + " FE/t";
+        }
         return "Generating: " + power + " FE/t";
     }
 }
