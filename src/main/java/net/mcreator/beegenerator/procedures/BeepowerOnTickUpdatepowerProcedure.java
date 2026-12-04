@@ -60,8 +60,10 @@ public class BeepowerOnTickUpdatepowerProcedure {
 				}
 			}
 			// --- 3. BALANCE CONFIGURATION & BEES ---
-			int powerPerBee = (int) (configPower * genMultiplier);
+			// exact FE/t per bee; fractions carry over between ticks so every upgrade counts (1.0.2 and earlier rounded each bee down)
+			double powerPerBee = configPower * genMultiplier;
 			int totalPower = 0;
+			double totalExact = 0;
 			net.minecraft.core.BlockPos abovePos = new net.minecraft.core.BlockPos(ix, iy + 1, iz);
 			net.minecraft.world.level.block.state.BlockState stateAbove = _level.getBlockState(abovePos);
 			if (stateAbove.is(net.minecraft.tags.BlockTags.FENCES)) {
@@ -121,14 +123,22 @@ public class BeepowerOnTickUpdatepowerProcedure {
 					}
 				}
 				if (validBees > 0 && energyHandler != null) {
-					totalPower = validBees * powerPerBee;
-					energyHandler.receiveEnergy(totalPower, false);
+					net.minecraft.world.level.block.entity.BlockEntity carryBe = _level.getBlockEntity(pos);
+					double exact = validBees * powerPerBee;
+					double carry = carryBe != null ? carryBe.getPersistentData().getDouble("powerCarry") : 0;
+					int whole = (int) Math.floor(exact + carry);
+					if (carryBe != null)
+						carryBe.getPersistentData().putDouble("powerCarry", exact + carry - whole);
+					energyHandler.receiveEnergy(whole, false);
+					totalPower = (int) Math.round(exact); // shown in the GUI as FE/t
+					totalExact = exact;
 				}
 			}
 			// --- 4. SAVE TO MEMORY FOR THE GUI ---
 			net.minecraft.world.level.block.entity.BlockEntity be = _level.getBlockEntity(pos);
 			if (be != null)
 				be.getPersistentData().putInt("genDisplay", totalPower);
+				be.getPersistentData().putDouble("genDisplayExact", totalExact);
 		}
 	}
 }
