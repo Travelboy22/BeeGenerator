@@ -22,6 +22,7 @@ public class BeegeneratorMod {
 		BeegeneratorModBlocks.REGISTRY.register(modEventBus);
 		BeegeneratorModBlockEntities.REGISTRY.register(modEventBus);
 		BeegeneratorModItems.REGISTRY.register(modEventBus);
+		net.mcreator.beegenerator.guide.GuideBookRecipe.register(modEventBus);
 		BeegeneratorModTabs.REGISTRY.register(modEventBus);
 		BeegeneratorModMenus.REGISTRY.register(modEventBus);
 		BeegeneratorModParticleTypes.REGISTRY.register(modEventBus);

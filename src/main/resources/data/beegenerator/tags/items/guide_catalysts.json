@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "beegenerator:beepower",
+    "beegenerator:pollen_processor",
+    "beegenerator:nectar_capacitor"
+  ]
+}

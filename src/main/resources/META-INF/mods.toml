@@ -22,3 +22,10 @@ description='''Generates FE from bees leashed to a fence on top of the Bee Gener
     versionRange="[1.20.1,1.21)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.beegenerator]]
+    modId="patchouli"
+    mandatory=true
+    versionRange="[1.20.1-80,)"
+    ordering="NONE"
+    side="BOTH"

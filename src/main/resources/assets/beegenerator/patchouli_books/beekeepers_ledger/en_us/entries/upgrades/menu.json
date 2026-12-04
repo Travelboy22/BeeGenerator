@@ -1,0 +1,13 @@
+{
+  "name": "The Generator Menu",
+  "icon": "beegenerator:beepower",
+  "category": "beegenerator:upgrades",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Right-click the generator to open its menu. It shows how many bees are working, how much power they make each tick, and how much energy is stored.$(br2)The two slots take upgrades: $(item)Pollen Processors$() on the left and $(item)Nectar Capacitors$() on the right."
+    }
+  ],
+  "advancement": "beegenerator:guide/place"
+}

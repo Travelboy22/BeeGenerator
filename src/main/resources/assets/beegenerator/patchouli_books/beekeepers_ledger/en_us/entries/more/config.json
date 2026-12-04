@@ -1,0 +1,13 @@
+{
+  "name": "Settings for Pack Makers",
+  "icon": "minecraft:writable_book",
+  "category": "beegenerator:more",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Server owners and modpack makers can change how much power each bee makes with the $(item)power_per_bee$() setting in the mod's config file. The default is 1 FE per tick for each bee."
+    }
+  ],
+  "advancement": "beegenerator:guide/upgrade"
+}

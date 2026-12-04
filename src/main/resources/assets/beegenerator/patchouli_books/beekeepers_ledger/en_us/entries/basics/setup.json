@@ -1,0 +1,16 @@
+{
+  "name": "Setting It Up",
+  "icon": "minecraft:lead",
+  "category": "beegenerator:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "1. Place a $(item)Bee Generator$().$(br)2. Put any $(item)fence$() directly on top of it.$(br)3. Use a $(item)lead$() to tie bees to that fence.$(br2)The bees settle into a steady circle around the post and start making power. They won't wander off or break their leads."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each bee must be tied to the fence on top of the generator and stay within 10 blocks of it. More bees means more power."
+    }
+  ]
+}

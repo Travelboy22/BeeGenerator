@@ -1,0 +1,17 @@
+{
+  "name": "The Bee Generator",
+  "icon": "beegenerator:beepower",
+  "category": "beegenerator:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Bee Generator$() turns flying bees into Forge Energy (FE), which any FE cable or machine can use."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "beegenerator:beepowerrecip"
+    }
+  ],
+  "priority": true
+}
