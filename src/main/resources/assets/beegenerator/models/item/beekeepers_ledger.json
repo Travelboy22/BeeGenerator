@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "beegenerator:item/beekeepers_ledger"
+  }
+}
