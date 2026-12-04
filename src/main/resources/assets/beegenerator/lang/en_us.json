@@ -7,6 +7,6 @@
   "block.beegenerator.beepower": "Bee Generator",
   "beegenerator.configuration.power_per_bee": "power_per_bee",
   "item.beegenerator.pollen_processor": "Pollen Processor",
-  "item_group.beegenerator.beegenerator": "BeeGenerator",
+  "item_group.beegenerator.beegenerator": "Bee Generator",
   "item.beegenerator.nectar_capacitor": "Nectar Capacitor"
 }

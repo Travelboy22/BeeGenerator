@@ -1,0 +1,17 @@
+{
+  "name": "Nectar Capacitor",
+  "icon": "beegenerator:nectar_capacitor",
+  "category": "beegenerator:upgrades",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The generator holds 50,000 FE on its own. Each $(item)Nectar Capacitor$() adds another 50,000 FE of storage."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "beegenerator:nectarcapacitrecip"
+    }
+  ],
+  "advancement": "beegenerator:guide/place"
+}

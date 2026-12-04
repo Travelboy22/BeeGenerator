@@ -36,3 +36,10 @@ authors="Travelboy22"
 
 # Start of user code block dependencies configuration
 # End of user code block dependencies configuration
+
+[[dependencies.beegenerator]]
+modId="patchouli"
+type="required"
+versionRange="[1.21.1-90,)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,13 @@
+{
+  "name": "Bees from Other Mods",
+  "icon": "minecraft:honeycomb",
+  "category": "beegenerator:more",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Vanilla bees work, and so do bees from most other mods, such as Productive Bees and Resourceful Bees. The generator accepts any creature whose name contains \"bee\"."
+    }
+  ],
+  "advancement": "beegenerator:guide/upgrade"
+}

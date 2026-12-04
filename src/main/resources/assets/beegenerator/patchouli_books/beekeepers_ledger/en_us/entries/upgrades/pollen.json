@@ -1,0 +1,17 @@
+{
+  "name": "Pollen Processor",
+  "icon": "beegenerator:pollen_processor",
+  "category": "beegenerator:upgrades",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Each $(item)Pollen Processor$() raises the generator's output by 20 percent, and the boosts stack on each other. Four of them roughly double the output."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "beegenerator:pollengeneratorrecip"
+    }
+  ],
+  "advancement": "beegenerator:guide/place"
+}

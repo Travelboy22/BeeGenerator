@@ -1,0 +1,12 @@
+{
+  "name": "This Ledger",
+  "icon": "minecraft:book",
+  "category": "beegenerator:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lost this ledger? Craft a $(item)Book$() with a $(item)Bee Generator$(), $(item)Pollen Processor$() or $(item)Nectar Capacitor$(). You get a new ledger and keep the item."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "beegenerator:pollen_processor"
+    },
+    "title": {
+      "text": "Fine Tuning"
+    },
+    "description": {
+      "text": "Get a Pollen Processor or a Nectar Capacitor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "beegenerator:pollen_processor"
+            ]
+          }
+        ]
+      }
+    },
+    "c1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "beegenerator:nectar_capacitor"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ]
+  ],
+  "parent": "beegenerator:guide/place"
+}
