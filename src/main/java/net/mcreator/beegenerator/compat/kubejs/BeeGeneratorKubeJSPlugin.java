@@ -3,6 +3,7 @@ package net.mcreator.beegenerator.compat.kubejs;
 import dev.latvian.mods.kubejs.event.EventGroupRegistry;
 import dev.latvian.mods.kubejs.plugin.KubeJSPlugin;
 import dev.latvian.mods.kubejs.script.BindingRegistry;
+import dev.latvian.mods.kubejs.script.ScriptType;
 
 import net.mcreator.beegenerator.api.BeeGeneratorApi;
 import net.mcreator.beegenerator.api.BeeGeneratorHooks;
@@ -19,17 +20,17 @@ public class BeeGeneratorKubeJSPlugin implements KubeJSPlugin {
 	public void init() {
 		BeeGeneratorHooks.addCapacityListener(ctx -> {
 			if (BeeGeneratorKubeEvents.CAPACITY.hasListeners())
-				BeeGeneratorKubeEvents.CAPACITY.post(dev.latvian.mods.kubejs.script.ScriptType.SERVER, new CapacityKubeEvent(ctx));
+				BeeGeneratorKubeEvents.CAPACITY.post(ScriptType.SERVER, new CapacityKubeEvent(ctx));
 		});
 		BeeGeneratorHooks.addBeeCheckListener(ctx -> {
 			if (BeeGeneratorKubeEvents.IS_POWER_BEE.hasListeners()) {
-				if (BeeGeneratorKubeEvents.IS_POWER_BEE.post(dev.latvian.mods.kubejs.script.ScriptType.SERVER, new BeeCheckKubeEvent(ctx)).interruptFalse())
+				if (BeeGeneratorKubeEvents.IS_POWER_BEE.post(ScriptType.SERVER, new BeeCheckKubeEvent(ctx)).interruptFalse())
 					ctx.setPowerBee(false);
 			}
 		});
 		BeeGeneratorHooks.addPowerListener(ctx -> {
 			if (BeeGeneratorKubeEvents.POWER.hasListeners()) {
-				if (BeeGeneratorKubeEvents.POWER.post(dev.latvian.mods.kubejs.script.ScriptType.SERVER, new PowerKubeEvent(ctx)).interruptFalse())
+				if (BeeGeneratorKubeEvents.POWER.post(ScriptType.SERVER, new PowerKubeEvent(ctx)).interruptFalse())
 					ctx.setCancelled(true);
 			}
 		});
