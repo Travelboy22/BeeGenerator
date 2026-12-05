@@ -33,14 +33,36 @@ jar {
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
-// Patchouli: the guide book. A required dependency (not bundled), so the CurseForge app installs it.
 repositories {
+    // Patchouli: the guide book. A required dependency (not bundled), so the CurseForge app installs it.
     maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com/'
         content { includeGroup 'vazkii.patchouli' }
     }
+    // KubeJS and Rhino: an optional integration, compile-only
+    maven {
+        name = 'LatvianDev'
+        url = 'https://maven.latvian.dev/releases'
+        content { includeGroup 'dev.latvian.mods' }
+    }
+    // Architectury: needed by KubeJS 6, compile-only
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
 }
 dependencies {
-    modImplementation "vazkii.patchouli:Patchouli:1.20.1-85-FORGE"
+    modImplementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+    // Optional: only used by the classes in compat/kubejs, which only KubeJS loads (kubejs.plugins.txt)
+    modCompileOnly("dev.latvian.mods:kubejs-forge:${kubejs_version}") { transitive = false }
+    modCompileOnly("dev.latvian.mods:rhino-forge:${rhino_version}") { transitive = false }
+    modCompileOnly("dev.architectury:architectury-forge:${architectury_version}") { transitive = false }
+    // ./gradlew runClient -PwithKubeJS adds KubeJS to the dev game, to try the events
+    if (project.hasProperty('withKubeJS')) {
+        modRuntimeOnly("dev.latvian.mods:kubejs-forge:${kubejs_version}") { transitive = false }
+        modRuntimeOnly("dev.latvian.mods:rhino-forge:${rhino_version}") { transitive = false }
+        modRuntimeOnly("dev.architectury:architectury-forge:${architectury_version}") { transitive = false }
+    }
 }

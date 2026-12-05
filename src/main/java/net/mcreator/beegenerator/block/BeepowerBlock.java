@@ -31,11 +31,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.entity.player.Player;
 
 import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
-import net.mcreator.beegenerator.procedures.BeepowerOnTickUpdatepowerProcedure;
+import net.mcreator.beegenerator.logic.BeeGeneratorLogic;
+import net.mcreator.beegenerator.configuration.BeegenconfigConfiguration;
 import net.mcreator.beegenerator.world.inventory.PowerbeemenuMenu;
 
 import javax.annotation.Nullable;
 
+/**
+ * The Bee Generator block. It keeps itself ticking with scheduled ticks (every update_interval ticks, 4 by default)
+ * instead of a block entity ticker, as the MCreator original did, and hands each tick to
+ * {@link BeeGeneratorLogic#tick}. Right-click opens the upgrade menu.
+ *
+ * The shape is the base slab plus the short pole on top; the fence post that the bees are leashed to is a separate
+ * block placed above.
+ */
 public class BeepowerBlock extends Block implements EntityBlock {
 	private static final VoxelShape SHAPE = Shapes.or(box(0, 0, 0, 16, 11, 16), box(6, 11, 6, 10, 16, 10));
 
@@ -61,14 +70,15 @@ public class BeepowerBlock extends Block implements EntityBlock {
 	@Override
 	public void onPlace(BlockState blockstate, Level world, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(blockstate, world, pos, oldState, moving);
-		world.scheduleTick(pos, this, 4);
+		world.scheduleTick(pos, this, BeegenconfigConfiguration.UPDATE_INTERVAL.get());
 	}
 
 	@Override
 	public void tick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
 		super.tick(blockstate, world, pos, random);
-		BeepowerOnTickUpdatepowerProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
-		world.scheduleTick(pos, this, 4);
+		if (world.getBlockEntity(pos) instanceof BeepowerBlockEntity be)
+			BeeGeneratorLogic.tick(world, pos, be);
+		world.scheduleTick(pos, this, BeegenconfigConfiguration.UPDATE_INTERVAL.get());
 	}
 
 	@Override
@@ -109,6 +119,7 @@ public class BeepowerBlock extends Block implements EntityBlock {
 		}
 	}
 
+	/** Comparators read how full the upgrade slots are (vanilla container rule). */
 	@Override
 	public boolean hasAnalogOutputSignal(BlockState state) {
 		return true;

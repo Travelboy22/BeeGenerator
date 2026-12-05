@@ -19,9 +19,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import net.mcreator.beegenerator.init.BeegeneratorModItems;
 import net.mcreator.beegenerator.init.BeegeneratorModMenus;
+import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
 
+/**
+ * The Bee Generator menu (container side). Two upgrade slots bound to the block entity's slots 0 and 1, plus the
+ * player inventory. The screen is {@link net.mcreator.beegenerator.client.gui.PowerbeemenuScreen}.
+ */
 public class PowerbeemenuMenu extends AbstractContainerMenu {
 	public final Level world;
 	public final Player entity;
@@ -52,25 +56,39 @@ public class PowerbeemenuMenu extends AbstractContainerMenu {
 				this.bound = true;
 			}
 		}
-		// Slot 0 only accepts the Pollen Processor
-		this.addSlot(new SlotItemHandler(internal, 0, 16, 53) {
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return stack.is(BeegeneratorModItems.POLLEN_PROCESSOR.get());
-			}
-		});
-		// Slot 1 only accepts the Nectar Capacitor
-		this.addSlot(new SlotItemHandler(internal, 1, 43, 53) {
-			@Override
-			public boolean mayPlace(ItemStack stack) {
-				return stack.is(BeegeneratorModItems.NECTAR_CAPACITOR.get());
-			}
-		});
+		// the two upgrade slots: each accepts only its item tag, up to the configured limit
+		this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.POLLEN_SLOT, 16, 53));
+		this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.NECTAR_SLOT, 43, 53));
 		for (int si = 0; si < 3; ++si)
 			for (int sj = 0; sj < 9; ++sj)
 				this.addSlot(new Slot(inv, sj + (si + 1) * 9, 8 + sj * 18, 84 + si * 18));
 		for (int si = 0; si < 9; ++si)
 			this.addSlot(new Slot(inv, si, 8 + si * 18, 142));
+	}
+
+	/** An upgrade slot: generation upgrades on the left, capacity upgrades on the right (see the item tags). */
+	private static class UpgradeSlot extends SlotItemHandler {
+		private final int index;
+
+		UpgradeSlot(IItemHandler handler, int index, int x, int y) {
+			super(handler, index, x, y);
+			this.index = index;
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack stack) {
+			return BeepowerBlockEntity.isValidUpgrade(index, stack);
+		}
+
+		@Override
+		public int getMaxStackSize() {
+			return BeepowerBlockEntity.slotLimit(index);
+		}
+
+		@Override
+		public int getMaxStackSize(ItemStack stack) {
+			return Math.min(stack.getMaxStackSize(), BeepowerBlockEntity.slotLimit(index));
+		}
 	}
 
 	@Override
