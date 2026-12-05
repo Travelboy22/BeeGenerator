@@ -10,3 +10,4 @@ gradlew text eol=lf
 *.jar binary
 *.nbt binary
 *.litematic binary
+*.txt text eol=lf
