@@ -12,6 +12,7 @@ import net.mcreator.beegenerator.client.gui.PowerbeemenuScreen;
 import net.mcreator.beegenerator.client.particle.YellowZapParticle;
 import net.mcreator.beegenerator.BeegeneratorMod;
 
+/** Client only: registers the generator screen and the yellow_zap particle renderer on the mod bus. */
 @Mod.EventBusSubscriber(modid = BeegeneratorMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class BeegeneratorModClient {
 	@SubscribeEvent
