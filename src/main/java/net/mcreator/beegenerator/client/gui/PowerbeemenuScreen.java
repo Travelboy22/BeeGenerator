@@ -1,24 +1,22 @@
 package net.mcreator.beegenerator.client.gui;
 
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
-import net.minecraft.world.entity.animal.Bee;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.beegenerator.world.inventory.PowerbeemenuMenu;
+import net.mcreator.beegenerator.init.BeegeneratorModTags;
 import net.mcreator.beegenerator.init.BeegeneratorModScreens;
+import net.mcreator.beegenerator.configuration.BeegenClientConfiguration;
+import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
+
+import javax.annotation.Nullable;
 
 import java.util.Locale;
 import java.util.List;
@@ -30,6 +28,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
  * The Bee Generator menu: a honeycomb panel with live stats (bees, generation, stored energy), a honey tank that
  * fills smoothly and bubbles while the generator works, and a strip where a few bees fly about, one per connected
  * bee (up to six), faster when more power is being made.
+ *
+ * All numbers are read from the synced block entity. Positions in the layout constants are relative to the panel's
+ * top-left corner; the background is textures/screens/powerbeemenu.png (176x166). The animations can be turned off
+ * in the client config (menu_animations, menu_bees_shown).
  */
 public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu> implements BeegeneratorModScreens.ScreenAccessor {
 	private final Level world;
@@ -74,41 +76,35 @@ public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu
 	}
 
 	private boolean hasFence() {
-		return world.getBlockState(pos().above()).is(BlockTags.FENCES);
+		return world.getBlockState(pos().above()).is(BeegeneratorModTags.BEE_POSTS);
 	}
 
+	@Nullable
+	private BeepowerBlockEntity generator() {
+		return world.getBlockEntity(pos()) instanceof BeepowerBlockEntity be ? be : null;
+	}
+
+	// The numbers below come from the block entity, which the server syncs after each update. Reading them (rather
+	// than counting bees on the client) keeps the menu right when the server's config, tags or scripts differ.
+
 	private int bees() {
-		if (!hasFence())
-			return 0;
-		BlockPos above = pos().above();
-		int count = 0;
-		for (Bee bee : world.getEntitiesOfClass(Bee.class, new AABB(pos()).inflate(10))) {
-			if (bee.isLeashed() && bee.getLeashHolder() instanceof LeashFenceKnotEntity knot && knot.blockPosition().equals(above))
-				count++;
-		}
-		return count;
+		BeepowerBlockEntity be = generator();
+		return be == null ? 0 : be.getBees();
 	}
 
 	private double generation() {
-		BlockEntity be = world.getBlockEntity(pos());
-		if (be == null)
-			return 0;
-		if (be.getPersistentData().contains("genDisplayExact"))
-			return be.getPersistentData().getDouble("genDisplayExact");
-		return be.getPersistentData().getInt("genDisplay");
+		BeepowerBlockEntity be = generator();
+		return be == null ? 0 : be.getGeneration();
 	}
 
 	private int stored() {
-		var handler = world.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, pos(), null);
-		return handler == null ? 0 : handler.getEnergyStored();
+		BeepowerBlockEntity be = generator();
+		return be == null ? 0 : be.getEnergyStorage().getEnergyStored();
 	}
 
 	private int capacity() {
-		int max = 50000;
-		ItemStack cap = this.menu.getSlot(1).getItem();
-		if (BuiltInRegistries.ITEM.getKey(cap.getItem()).toString().equals("beegenerator:nectar_capacitor"))
-			max = 50000 + 50000 * cap.getCount();
-		return max;
+		BeepowerBlockEntity be = generator();
+		return be == null ? 1 : be.getEnergyStorage().getMaxEnergyStored();
 	}
 
 	private static String grouped(long n) {
@@ -164,18 +160,21 @@ public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu
 		float target = Mth.clamp(stored() / (float) Math.max(1, capacity()), 0, 1);
 		if (shownFraction < 0)
 			shownFraction = target;
-		shownFraction += (target - shownFraction) * 0.15F; // eases toward the real value instead of jumping
+		if (BeegenClientConfiguration.MENU_ANIMATIONS.get())
+			shownFraction += (target - shownFraction) * 0.15F; // eases toward the real value instead of jumping
+		else
+			shownFraction = target;
 		int fill = Math.round(shownFraction * TANK_H);
 		if (fill == 0 && stored() > 0)
 			fill = 1;
 		int left = leftPos + TANK_X, bottom = topPos + TANK_Y + TANK_H;
 		if (fill > 0) {
 			// a gentle wave on the honey surface
-			int wave = fill >= TANK_H ? 0 : Math.round((float) Math.sin(time * 0.15F) * 0.8F);
+			int wave = fill >= TANK_H || !BeegenClientConfiguration.MENU_ANIMATIONS.get() ? 0 : Math.round((float) Math.sin(time * 0.15F) * 0.8F);
 			int top = Math.max(topPos + TANK_Y, bottom - fill - wave);
 			int h = bottom - top;
 			g.blit(HONEY, left, top, 0, TANK_H - h, TANK_W, h, 21, 60);
-			if (working && h > 6) {
+			if (working && h > 6 && BeegenClientConfiguration.MENU_ANIMATIONS.get()) {
 				for (int i = 0; i < 4; i++) {
 					float speed = 0.35F + i * 0.12F;
 					int by = bottom - 3 - (int) ((time * speed + i * 17) % (h - 4));
@@ -192,9 +191,11 @@ public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu
 	}
 
 	private void drawBees(GuiGraphics g, float time, int beeCount, double gen) {
-		int shown = Math.min(beeCount, 6);
+		int shown = Math.min(beeCount, BeegenClientConfiguration.MENU_BEES_SHOWN.get());
 		if (shown == 0)
 			return;
+		if (!BeegenClientConfiguration.MENU_ANIMATIONS.get())
+			time = 0; // still picture: bees spread along the strip
 		float speed = 0.05F + (float) Math.min(gen, 40) * 0.004F;
 		// bees are drawn at twice their pixel size; positions are in strip pixels
 		int w = STRIP_X1 - STRIP_X0 + 1 - 14, h = STRIP_Y1 - STRIP_Y0 + 1 - 12;

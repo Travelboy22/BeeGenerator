@@ -22,12 +22,20 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.beegenerator.init.BeegeneratorModMenus;
+import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
 
 import java.util.function.Supplier;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Collections;
 
+/**
+ * The Bee Generator menu (container side). Two upgrade slots bound to the block entity's slots 0 and 1, plus the
+ * player inventory. The screen is {@link net.mcreator.beegenerator.client.gui.PowerbeemenuScreen}.
+ *
+ * Built from MCreator's generic menu template, which can also bind to an item or entity inventory; only the block
+ * entity case is used here. The extra data sent when opening is just the generator's position.
+ */
 public class PowerbeemenuMenu extends AbstractContainerMenu implements BeegeneratorModMenus.MenuAccessor {
     public final Map<String, Object> menuState = new HashMap<>() {
         @Override
@@ -90,35 +98,40 @@ public class PowerbeemenuMenu extends AbstractContainerMenu implements Beegenera
             }
         }
         
-        // --- ADDED: Locks Slot 0 to ONLY the Pollen Processor ---
-        this.customSlots.put(0, this.addSlot(new SlotItemHandler(internal, 0, 16, 53) {
-            private final int slot = 0;
-            private int x = PowerbeemenuMenu.this.x;
-            private int y = PowerbeemenuMenu.this.y;
+        // the two upgrade slots: each accepts only its item tag, up to the configured limit
+        this.customSlots.put(0, this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.POLLEN_SLOT, 16, 53)));
+        this.customSlots.put(1, this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.NECTAR_SLOT, 43, 53)));
 
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("beegenerator:pollen_processor");
-            }
-        }));
-        
-        // --- ADDED: Locks Slot 1 to ONLY the Nectar Capacitor ---
-        this.customSlots.put(1, this.addSlot(new SlotItemHandler(internal, 1, 43, 53) {
-            private final int slot = 1;
-            private int x = PowerbeemenuMenu.this.x;
-            private int y = PowerbeemenuMenu.this.y;
-
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("beegenerator:nectar_capacitor");
-            }
-        }));
-        
         for (int si = 0; si < 3; ++si)
             for (int sj = 0; sj < 9; ++sj)
                 this.addSlot(new Slot(inv, sj + (si + 1) * 9, 0 + 8 + sj * 18, 0 + 84 + si * 18));
         for (int si = 0; si < 9; ++si)
             this.addSlot(new Slot(inv, si, 0 + 8 + si * 18, 0 + 142));
+    }
+
+    /** An upgrade slot: generation upgrades on the left, capacity upgrades on the right (see the item tags). */
+    private static class UpgradeSlot extends SlotItemHandler {
+        private final int index;
+
+        UpgradeSlot(IItemHandler handler, int index, int x, int y) {
+            super(handler, index, x, y);
+            this.index = index;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return BeepowerBlockEntity.isValidUpgrade(index, stack);
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            return BeepowerBlockEntity.slotLimit(index);
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return Math.min(stack.getMaxStackSize(), BeepowerBlockEntity.slotLimit(index));
+        }
     }
 
     @Override

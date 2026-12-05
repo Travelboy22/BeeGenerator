@@ -25,14 +25,28 @@ neoForge {
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
-// Patchouli: the guide book. A required dependency (not bundled), so the CurseForge app installs it.
 repositories {
+    // Patchouli: the guide book. A required dependency (not bundled), so the CurseForge app installs it.
     maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com/'
         content { includeGroup 'vazkii.patchouli' }
     }
+    // KubeJS and Rhino: an optional integration, compile-only
+    maven {
+        name = 'LatvianDev'
+        url = 'https://maven.latvian.dev/releases'
+        content { includeGroup 'dev.latvian.mods' }
+    }
 }
 dependencies {
-    implementation "vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE"
+    implementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+    // Optional: only used by the classes in compat/kubejs, which only KubeJS loads (kubejs.plugins.txt)
+    compileOnly("dev.latvian.mods:kubejs-neoforge:${kubejs_version}") { transitive = false }
+    compileOnly("dev.latvian.mods:rhino:${rhino_version}") { transitive = false }
+    // ./gradlew runClient -PwithKubeJS adds KubeJS to the dev game, to try the events
+    if (project.hasProperty('withKubeJS')) {
+        runtimeOnly("dev.latvian.mods:kubejs-neoforge:${kubejs_version}") { transitive = false }
+        runtimeOnly("dev.latvian.mods:rhino:${rhino_version}") { transitive = false }
+    }
 }

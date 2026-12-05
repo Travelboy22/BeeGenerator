@@ -1,0 +1,1 @@
+net.mcreator.beegenerator.compat.kubejs.BeeGeneratorKubeJSPlugin

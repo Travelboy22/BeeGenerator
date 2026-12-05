@@ -7,7 +7,6 @@ modId="beegenerator"
 version="1.0.2"
 displayName="BeeGenerator"
 displayURL=""
-credits="Created using mod maker MCreator - https://mcreator.net/about"
 authors="Travelboy22"
 
 # Start of user code block mod configuration
@@ -41,5 +40,13 @@ authors="Travelboy22"
 modId="patchouli"
 type="required"
 versionRange="[1.21.1-90,)"
+ordering="NONE"
+side="BOTH"
+
+# Optional: scripts can change the generator through BeeGeneratorEvents (see README)
+[[dependencies.beegenerator]]
+modId="kubejs"
+type="optional"
+versionRange="[2101.7,)"
 ordering="NONE"
 side="BOTH"

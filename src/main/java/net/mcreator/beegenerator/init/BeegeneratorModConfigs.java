@@ -11,20 +11,26 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
 
 import net.mcreator.beegenerator.configuration.BeegenconfigConfiguration;
+import net.mcreator.beegenerator.configuration.BeegenClientConfiguration;
 
+/**
+ * Registers the two config files: config/beegenconfig.toml (gameplay, COMMON) and config/beegenerator-client.toml
+ * (menu visuals, CLIENT). On the client it also enables NeoForge's built-in config screen in the Mods list.
+ */
 public class BeegeneratorModConfigs {
-	@EventBusSubscriber
+	@EventBusSubscriber(modid = "beegenerator")
 	public static class CommonRegistry {
 		@SubscribeEvent
 		public static void register(FMLConstructModEvent event) {
 			event.enqueueWork(() -> {
 				ModContainer container = ModList.get().getModContainerById("beegenerator").get();
 				container.registerConfig(ModConfig.Type.COMMON, BeegenconfigConfiguration.SPEC, "beegenconfig.toml");
+				container.registerConfig(ModConfig.Type.CLIENT, BeegenClientConfiguration.SPEC, "beegenerator-client.toml");
 			});
 		}
 	}
 
-	@EventBusSubscriber(value = Dist.CLIENT)
+	@EventBusSubscriber(modid = "beegenerator", value = Dist.CLIENT)
 	public static class ClientRegistry {
 		@SubscribeEvent
 		public static void register(FMLConstructModEvent event) {
