@@ -5,9 +5,9 @@ license="MIT"
 [[mods]]
 modId="beegenerator"
 version="${file.jarVersion}"
-displayName="BeeGenerator"
+displayName="Bee Generator"
 authors="Travelboy22"
-description='''Generates FE from bees leashed to a fence on top of the Bee Generator.'''
+description='''Bees leashed to a fence on top of the Bee Generator circle it and make Forge Energy. Pollen Processors raise the output, Nectar Capacitors the storage.'''
 
 [[dependencies.beegenerator]]
     modId="forge"
@@ -23,6 +23,7 @@ description='''Generates FE from bees leashed to a fence on top of the Bee Gener
     ordering="NONE"
     side="BOTH"
 
+# The guide book (Beekeeper's Ledger)
 [[dependencies.beegenerator]]
     modId="patchouli"
     mandatory=true
