@@ -6,7 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Right-click the generator to open its menu. It shows how many bees are working, how much power they make each tick, and how much energy is stored.$(br2)The two slots take upgrades: $(item)Pollen Processors$() on the left and $(item)Nectar Capacitors$() on the right."
+      "text": "Right-click the generator to open its menu. Three rows show how many bees are working, how much power they make each tick, and how much energy is stored.$(br2)If nothing is happening, the top row tells you why: $(o)Put a fence on top$() or $(o)Leash bees here$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The honey tank on the right fills as energy is stored. Hover over it for the exact amount.$(br2)The two slots take upgrades: $(item)Pollen Processors$() on the left and $(item)Nectar Capacitors$() on the right. Hover over an empty slot to see what it is for."
     }
   ],
   "advancement": "beegenerator:guide/place"

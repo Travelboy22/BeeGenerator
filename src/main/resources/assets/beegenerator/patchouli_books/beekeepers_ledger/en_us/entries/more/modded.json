@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Vanilla bees work, and so do bees from most other mods, such as Productive Bees and Resourceful Bees. The generator accepts any creature whose name contains \"bee\"."
+      "text": "Vanilla bees work, and so do bees from most other mods, such as Productive Bees and Resourceful Bees. The generator accepts any creature whose name contains \"bee\".$(br2)Modpacks can change which creatures count, so a pack may work differently."
     }
   ],
   "advancement": "beegenerator:guide/upgrade"

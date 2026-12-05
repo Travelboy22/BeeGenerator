@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Each $(item)Pollen Processor$() raises the generator's output by 20 percent, and the boosts stack on each other. Four of them roughly double the output."
+      "text": "Each $(item)Pollen Processor$() raises the generator's output by 20 percent, and the boosts stack on each other. Four of them roughly double the output.$(br2)The left slot holds up to 8 processors."
     },
     {
       "type": "patchouli:crafting",
