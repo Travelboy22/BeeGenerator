@@ -1,6 +1,3 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.beegenerator.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -15,6 +12,7 @@ import net.mcreator.beegenerator.item.PollenProcessorItem;
 import net.mcreator.beegenerator.item.NectarCapacitorItem;
 import net.mcreator.beegenerator.BeegeneratorMod;
 
+/** Items: the generator's block item and the two upgrades. Registry names are kept from 1.0.1. */
 public class BeegeneratorModItems {
 	public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(BeegeneratorMod.MODID);
 	public static final DeferredItem<Item> BEEPOWER;
@@ -26,8 +24,6 @@ public class BeegeneratorModItems {
 		NECTAR_CAPACITOR = REGISTRY.register("nectar_capacitor", NectarCapacitorItem::new);
 	}
 
-	// Start of user code block custom items
-	// End of user code block custom items
 	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {
 		return block(block, new Item.Properties());
 	}

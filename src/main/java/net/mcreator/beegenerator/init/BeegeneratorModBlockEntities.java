@@ -1,6 +1,3 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.beegenerator.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -19,13 +16,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
 import net.mcreator.beegenerator.BeegeneratorMod;
 
+/**
+ * Block entity types: just the Bee Generator's. Also registers its capabilities: items through the sided
+ * container wrapper (hoppers, pipes) and energy on every side.
+ */
 @EventBusSubscriber
 public class BeegeneratorModBlockEntities {
 	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, BeegeneratorMod.MODID);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeepowerBlockEntity>> BEEPOWER = register("beepower", BeegeneratorModBlocks.BEEPOWER, BeepowerBlockEntity::new);
 
-	// Start of user code block custom block entities
-	// End of user code block custom block entities
 	private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String registryname, DeferredHolder<Block, Block> block, BlockEntityType.BlockEntitySupplier<T> supplier) {
 		return REGISTRY.register(registryname, () -> BlockEntityType.Builder.of(supplier, block.get()).build(null));
 	}

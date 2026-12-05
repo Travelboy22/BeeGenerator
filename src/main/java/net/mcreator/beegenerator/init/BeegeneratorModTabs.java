@@ -1,6 +1,3 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.beegenerator.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -13,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 
 import net.mcreator.beegenerator.BeegeneratorMod;
 
+/** The "Bee Generator" creative tab. The guide book is added to it by Patchouli (creative_tab in book.json). */
 public class BeegeneratorModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BeegeneratorMod.MODID);
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BEEGENERATOR = REGISTRY.register("beegenerator",

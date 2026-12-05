@@ -1,6 +1,3 @@
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.beegenerator.init;
 
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -10,6 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 
 import net.mcreator.beegenerator.client.particle.YellowZapParticle;
 
+/** Client only: ties the yellow_zap particle type to its sprite-based renderer. */
 @EventBusSubscriber(Dist.CLIENT)
 public class BeegeneratorModParticles {
 	@SubscribeEvent

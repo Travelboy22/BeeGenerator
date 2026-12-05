@@ -11,6 +11,11 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 
+/**
+ * The yellow spark shown around working bees (particle type beegenerator:yellow_zap). The server spawns it from
+ * {@link net.mcreator.beegenerator.logic.BeeGeneratorLogic}; this client class animates it by cycling through the four
+ * frames listed in assets/beegenerator/particles/yellow_zap.json, two ticks each, over a 7 tick life.
+ */
 @OnlyIn(Dist.CLIENT)
 public class YellowZapParticle extends TextureSheetParticle {
 	public static YellowZapParticleProvider provider(SpriteSet spriteSet) {
