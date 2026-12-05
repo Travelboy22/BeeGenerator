@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(item)Bee Generator$() turns flying bees into Forge Energy (FE), which any FE cable or machine can use."
+      "text": "The $(item)Bee Generator$() turns flying bees into Forge Energy (FE).$(br2)It pushes power into every machine or cable next to it, up to 1,000 FE per tick on each side, and cables can also pull from any side."
     },
     {
       "type": "patchouli:crafting",

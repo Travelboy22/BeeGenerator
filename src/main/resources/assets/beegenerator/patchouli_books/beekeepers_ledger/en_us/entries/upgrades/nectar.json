@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The generator holds 50,000 FE on its own. Each $(item)Nectar Capacitor$() adds another 50,000 FE of storage."
+      "text": "The generator holds 50,000 FE on its own. Each $(item)Nectar Capacitor$() adds another 50,000 FE of storage.$(br2)The right slot holds up to 8 capacitors, for 450,000 FE in total."
     },
     {
       "type": "patchouli:crafting",

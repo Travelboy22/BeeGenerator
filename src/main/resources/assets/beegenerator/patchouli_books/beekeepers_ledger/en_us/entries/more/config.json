@@ -6,7 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Server owners and modpack makers can change how much power each bee makes with the $(item)power_per_bee$() setting in the mod's config file. The default is 1 FE per tick for each bee."
+      "text": "Almost every number in this ledger is a default. The config file $(item)beegenconfig.toml$() sets the power per bee, how strong the upgrades are and how many fit, the storage, the output per side, how far bees may be, how many bees count, and how they circle."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tags choose which creatures are bees, which blocks work as the post and which items are upgrades. With $(item)KubeJS$() installed, scripts can also change the power, storage and bee check.$(br2)The mod's README lists every option."
     }
   ],
   "advancement": "beegenerator:guide/upgrade"
