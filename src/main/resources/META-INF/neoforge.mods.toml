@@ -5,37 +5,25 @@ license="MIT"
 [[mods]]
 modId="beegenerator"
 version="1.0.2"
-displayName="BeeGenerator"
-displayURL=""
+displayName="Bee Generator"
 authors="Travelboy22"
-
-# Start of user code block mod configuration
-# End of user code block mod configuration
-
-
-# Start of user code block custom mixins
-# End of user code block custom mixins
+description='''Bees leashed to a fence on top of the Bee Generator circle it and make Forge Energy. Pollen Processors raise the output, Nectar Capacitors the storage.'''
 
 [[dependencies.beegenerator]]
-    modId="neoforge"
-    type="required"
-    versionRange="[21.1.0,)"
-    ordering="AFTER"
-    side="BOTH"
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="AFTER"
+side="BOTH"
 
 [[dependencies.beegenerator]]
-    modId="minecraft"
-    type="required"
-    versionRange="[1.21.1]"
-    ordering="AFTER"
-    side="BOTH"
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="BOTH"
 
-
-
-
-# Start of user code block dependencies configuration
-# End of user code block dependencies configuration
-
+# The guide book (Beekeeper's Ledger)
 [[dependencies.beegenerator]]
 modId="patchouli"
 type="required"

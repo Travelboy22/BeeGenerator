@@ -1,6 +1,3 @@
-/*
- *	MCreator note: This file will be REGENERATED on each build.
- */
 package net.mcreator.beegenerator.init;
 
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -10,14 +7,11 @@ import net.neoforged.api.distmarker.Dist;
 
 import net.mcreator.beegenerator.client.gui.PowerbeemenuScreen;
 
-@EventBusSubscriber(Dist.CLIENT)
+/** Client only: ties the generator menu type to its screen. */
+@EventBusSubscriber(modid = "beegenerator", value = Dist.CLIENT)
 public class BeegeneratorModScreens {
 	@SubscribeEvent
 	public static void clientLoad(RegisterMenuScreensEvent event) {
 		event.register(BeegeneratorModMenus.POWERBEEMENU.get(), PowerbeemenuScreen::new);
-	}
-
-	public interface ScreenAccessor {
-		void updateMenuState(int elementType, String name, Object elementState);
 	}
 }

@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.beegenerator.world.inventory.PowerbeemenuMenu;
 import net.mcreator.beegenerator.init.BeegeneratorModTags;
-import net.mcreator.beegenerator.init.BeegeneratorModScreens;
 import net.mcreator.beegenerator.configuration.BeegenClientConfiguration;
 import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
 
@@ -33,7 +32,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
  * top-left corner; the background is textures/screens/powerbeemenu.png (176x166). The animations can be turned off
  * in the client config (menu_animations, menu_bees_shown).
  */
-public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu> implements BeegeneratorModScreens.ScreenAccessor {
+public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu> {
 	private final Level world;
 	private final int x, y, z;
 	private final Player entity;
@@ -63,10 +62,6 @@ public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu
 		this.entity = container.entity;
 		this.imageWidth = 176;
 		this.imageHeight = 166;
-	}
-
-	@Override
-	public void updateMenuState(int elementType, String name, Object elementState) {
 	}
 
 	// ---- data ----
@@ -278,10 +273,5 @@ public class PowerbeemenuScreen extends AbstractContainerScreen<PowerbeemenuMenu
 			return true;
 		}
 		return super.keyPressed(key, b, c);
-	}
-
-	@Override
-	public void init() {
-		super.init();
 	}
 }

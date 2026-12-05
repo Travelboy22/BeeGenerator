@@ -3,9 +3,7 @@ package net.mcreator.beegenerator.world.inventory;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.capabilities.Capabilities;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -16,44 +14,26 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
 import net.mcreator.beegenerator.init.BeegeneratorModMenus;
 import net.mcreator.beegenerator.block.entity.BeepowerBlockEntity;
 
-import java.util.function.Supplier;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Collections;
-
 /**
  * The Bee Generator menu (container side). Two upgrade slots bound to the block entity's slots 0 and 1, plus the
  * player inventory. The screen is {@link net.mcreator.beegenerator.client.gui.PowerbeemenuScreen}.
- *
- * Built from MCreator's generic menu template, which can also bind to an item or entity inventory; only the block
- * entity case is used here. The extra data sent when opening is just the generator's position.
+ * The extra data sent when it opens is just the generator's position. quickMoveStack and moveItemStackTo come from
+ * MCreator's menu template; moveItemStackTo is overridden so shift-clicking respects each slot's mayPlace and limit.
  */
-public class PowerbeemenuMenu extends AbstractContainerMenu implements BeegeneratorModMenus.MenuAccessor {
-    public final Map<String, Object> menuState = new HashMap<>() {
-        @Override
-        public Object put(String key, Object value) {
-            if (!this.containsKey(key) && this.size() >= 5)
-                return null;
-            return super.put(key, value);
-        }
-    };
+public class PowerbeemenuMenu extends AbstractContainerMenu {
     public final Level world;
     public final Player entity;
     public int x, y, z;
     private ContainerLevelAccess access = ContainerLevelAccess.NULL;
+    /** The generator's inventory, or a throwaway 2-slot handler if the block entity is missing. */
     private IItemHandler internal;
-    private final Map<Integer, Slot> customSlots = new HashMap<>();
     private boolean bound = false;
-    private Supplier<Boolean> boundItemMatcher = null;
-    private Entity boundEntity = null;
     private BlockEntity boundBlockEntity = null;
 
     public PowerbeemenuMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
@@ -61,46 +41,22 @@ public class PowerbeemenuMenu extends AbstractContainerMenu implements Beegenera
         this.entity = inv.player;
         this.world = inv.player.level();
         this.internal = new ItemStackHandler(2);
-        BlockPos pos = null;
         if (extraData != null) {
-            pos = extraData.readBlockPos();
+            BlockPos pos = extraData.readBlockPos();
             this.x = pos.getX();
             this.y = pos.getY();
             this.z = pos.getZ();
             access = ContainerLevelAccess.create(world, pos);
-        }
-        if (pos != null) {
-            if (extraData.readableBytes() == 1) {
-                byte hand = extraData.readByte();
-                ItemStack itemstack = hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem();
-                this.boundItemMatcher = () -> itemstack == (hand == 0 ? this.entity.getMainHandItem() : this.entity.getOffhandItem());
-                IItemHandler cap = itemstack.getCapability(Capabilities.ItemHandler.ITEM);
-                if (cap != null) {
-                    this.internal = cap;
-                    this.bound = true;
-                }
-            } else if (extraData.readableBytes() > 1) {
-                extraData.readByte();
-                boundEntity = world.getEntity(extraData.readVarInt());
-                if (boundEntity != null) {
-                    IItemHandler cap = boundEntity.getCapability(Capabilities.ItemHandler.ENTITY);
-                    if (cap != null) {
-                        this.internal = cap;
-                        this.bound = true;
-                    }
-                }
-            } else {
-                boundBlockEntity = this.world.getBlockEntity(pos);
-                if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
-                    this.internal = new InvWrapper(baseContainerBlockEntity);
-                    this.bound = true;
-                }
+            boundBlockEntity = this.world.getBlockEntity(pos);
+            if (boundBlockEntity instanceof BaseContainerBlockEntity baseContainerBlockEntity) {
+                this.internal = new InvWrapper(baseContainerBlockEntity);
+                this.bound = true;
             }
         }
-        
+
         // the two upgrade slots: each accepts only its item tag, up to the configured limit
-        this.customSlots.put(0, this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.POLLEN_SLOT, 16, 53)));
-        this.customSlots.put(1, this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.NECTAR_SLOT, 43, 53)));
+        this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.POLLEN_SLOT, 16, 53));
+        this.addSlot(new UpgradeSlot(internal, BeepowerBlockEntity.NECTAR_SLOT, 43, 53));
 
         for (int si = 0; si < 3; ++si)
             for (int sj = 0; sj < 9; ++sj)
@@ -136,14 +92,8 @@ public class PowerbeemenuMenu extends AbstractContainerMenu implements Beegenera
 
     @Override
     public boolean stillValid(Player player) {
-        if (this.bound) {
-            if (this.boundItemMatcher != null)
-                return this.boundItemMatcher.get();
-            else if (this.boundBlockEntity != null)
-                return AbstractContainerMenu.stillValid(this.access, player, this.boundBlockEntity.getBlockState().getBlock());
-            else if (this.boundEntity != null)
-                return this.boundEntity.isAlive();
-        }
+        if (this.bound && this.boundBlockEntity != null)
+            return AbstractContainerMenu.stillValid(this.access, player, this.boundBlockEntity.getBlockState().getBlock());
         return true;
     }
 
@@ -238,43 +188,5 @@ public class PowerbeemenuMenu extends AbstractContainerMenu implements Beegenera
             }
         }
         return flag;
-    }
-
-    @Override
-    public void removed(Player playerIn) {
-        super.removed(playerIn);
-        if (!bound && playerIn instanceof ServerPlayer serverPlayer) {
-            if (!serverPlayer.isAlive() || serverPlayer.hasDisconnected()) {
-                for (int j = 0; j < internal.getSlots(); ++j) {
-                    if (j == 0)
-                        continue;
-                    if (j == 1)
-                        continue;
-                    playerIn.drop(internal.getStackInSlot(j), false);
-                    if (internal instanceof IItemHandlerModifiable ihm)
-                        ihm.setStackInSlot(j, ItemStack.EMPTY);
-                }
-            } else {
-                for (int i = 0; i < internal.getSlots(); ++i) {
-                    if (i == 0)
-                        continue;
-                    if (i == 1)
-                        continue;
-                    playerIn.getInventory().placeItemBackInInventory(internal.getStackInSlot(i));
-                    if (internal instanceof IItemHandlerModifiable ihm)
-                        ihm.setStackInSlot(i, ItemStack.EMPTY);
-                }
-            }
-        }
-    }
-
-    @Override
-    public Map<Integer, Slot> getSlots() {
-        return Collections.unmodifiableMap(customSlots);
-    }
-
-    @Override
-    public Map<String, Object> getMenuState() {
-        return menuState;
     }
 }

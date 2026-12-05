@@ -1,7 +1,6 @@
 {
   "parent": "beegenerator:custom/beegenerator_2",
   "textures": {
-    "all": "beegenerator:block/test1",
     "particle": "beegenerator:block/bee_particle",
     "0": "beegenerator:block/texture",
     "1": "beegenerator:block/base2"
